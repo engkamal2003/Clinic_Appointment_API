@@ -1,0 +1,26 @@
+﻿using Clinic_Appointment_API.Interfaces;
+using Clinic_Appointment_API.Services;
+using System.Web.Http;
+using Unity;
+using Unity.Lifetime;
+using Unity.WebApi;
+
+namespace Clinic_Appointment_API.App_Start
+{
+    public static class UnityConfig
+    {
+        public static void RegisterComponents()
+        {
+            var container = new UnityContainer();
+
+            container.RegisterType<CrmConnectionService>(new HierarchicalLifetimeManager());
+
+            container.RegisterType<IPatientService, PatientService>(new HierarchicalLifetimeManager());
+            container.RegisterType<IDoctorService, DoctorService>(new HierarchicalLifetimeManager());
+            container.RegisterType<IAppointmentService, AppointmentService>(new HierarchicalLifetimeManager());
+
+            GlobalConfiguration.Configuration.DependencyResolver =
+                new UnityDependencyResolver(container);
+        }
+    }
+}
