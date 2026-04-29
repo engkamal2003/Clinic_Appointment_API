@@ -172,5 +172,69 @@ namespace Clinic_Appointment_API.Services
 
             };
         }
+
+        // لرفع المرفقات
+        public Guid UploadAttachment(AppointmentAttachment attachment)
+        {
+            byte[] newFileBytes = Convert.FromBase64String(attachment.Base64File);
+
+            int maxFilesCount = 3;
+            int maxTotalSize = 3 * 1024 * 1024; // 3 MB
+
+            var query = new QueryExpression("annotation")
+            {
+                ColumnSet = new ColumnSet("documentbody")
+            };
+
+            query.Criteria.AddCondition(
+                "objectid",
+                ConditionOperator.Equal,
+                new Guid(attachment.AppointmentId)
+            );
+
+            var existingAttachments = _service.RetrieveMultiple(query);
+
+            if (existingAttachments.Entities.Count >= maxFilesCount)
+            {
+                throw new Exception("You cannot upload more than 3 attachments for this appointment.");
+            }
+
+            int currentTotalSize = 0;
+
+            foreach (var item in existingAttachments.Entities)
+            {
+                if (item.Contains("documentbody"))
+                {
+                    string base64 = item["documentbody"]?.ToString();
+
+                    if (!string.IsNullOrWhiteSpace(base64))
+                    {
+                        currentTotalSize += Convert.FromBase64String(base64).Length;
+                    }
+                }
+            }
+
+            if (currentTotalSize + newFileBytes.Length > maxTotalSize)
+            {
+                throw new Exception("Total attachments size cannot exceed 3 MB.");
+            }
+
+            var note = new Entity("annotation");
+
+            note["subject"] = attachment.FileName;
+            note["notetext"] = attachment.NoteText;
+            note["filename"] = attachment.FileName;
+            note["mimetype"] = attachment.MimeType;
+            note["documentbody"] = attachment.Base64File;
+
+            note["objectid"] = new EntityReference(
+                "cis_appointment",
+                new Guid(attachment.AppointmentId)
+            );
+
+            note["objecttypecode"] = "cis_appointment";
+
+            return _service.Create(note);
+        }
     }
 }

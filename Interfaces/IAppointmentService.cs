@@ -13,5 +13,7 @@ namespace Clinic_Appointment_API.Interfaces
         Guid Create(Appointment appointment);
 
         void Delete(Guid id);
+
+        Guid UploadAttachment(AppointmentAttachment attachment);
     }
 }

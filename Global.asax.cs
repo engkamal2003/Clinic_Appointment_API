@@ -15,9 +15,6 @@ namespace Clinic_Appointment_API
             GlobalConfiguration.Configure(WebApiConfig.Register);
 
             UnityConfig.RegisterComponents(); // ✔ هنا بس
-
-            FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
-            RouteConfig.RegisterRoutes(RouteTable.Routes);
         }
     }
 }
