@@ -17,7 +17,7 @@ namespace Clinic_Appointment_API.Services
         }
 
         // GET ALL
-        public List<object> GetAll()
+        public List<object> GetAll(int? status = null)
         {
             var query = new QueryExpression("cis_appointment")
             {
@@ -30,6 +30,29 @@ namespace Clinic_Appointment_API.Services
                     "cis_status"
                 )
             };
+
+            // 🔥 هنا المكان الصح
+            if (status.HasValue)
+            {
+                if (status == 0)
+                {
+                    // Canceled (0 الجديد + 3 القديم)
+                    query.Criteria.AddCondition(
+                        "cis_status",
+                        ConditionOperator.In,
+                        new object[] { 0, 3 }
+                    );
+                }
+                else
+                {
+                    // أي قيمة تانية عادي
+                    query.Criteria.AddCondition(
+                        "cis_status",
+                        ConditionOperator.Equal,
+                        status.Value
+                    );
+                }
+            }
 
             var results = _service.RetrieveMultiple(query);
             var list = new List<object>();
@@ -139,8 +162,14 @@ namespace Clinic_Appointment_API.Services
 
                 // Status (OptionSet → Text)
                 Status = entity.Contains("cis_status") && entity.FormattedValues.Contains("cis_status")
-                    ? entity.FormattedValues["cis_status"]
-                    : null
+    ? entity.FormattedValues["cis_status"]
+    : null,
+
+                StatusValue = entity.Contains("cis_status")
+    ? ((OptionSetValue)entity["cis_status"]).Value
+    : (int?)null
+
+
             };
         }
     }

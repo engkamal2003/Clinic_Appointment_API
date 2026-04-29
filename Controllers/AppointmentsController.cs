@@ -18,9 +18,9 @@ namespace Clinic_Appointment_API.Controllers
 
         [HttpGet]
         [Route("")]
-        public IHttpActionResult GetAll()
+        public IHttpActionResult GetAll(int? status = null)
         {
-            return Ok(_appointmentService.GetAll());
+            return Ok(_appointmentService.GetAll(status));
         }
 
         [HttpGet]

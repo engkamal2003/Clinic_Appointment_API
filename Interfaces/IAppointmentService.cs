@@ -6,7 +6,7 @@ namespace Clinic_Appointment_API.Interfaces
 {
     public interface IAppointmentService
     {
-        List<object> GetAll();
+        List<object> GetAll(int? status = null);
 
         object GetById(Guid id);
 
