@@ -25,6 +25,8 @@ namespace Clinic_Appointment_API.App_Start
 
             container.RegisterType<ApiExceptionFilter>();
 
+            container.RegisterType<ApiExceptionFilter>();
+
             GlobalConfiguration.Configuration.DependencyResolver =
                 new UnityDependencyResolver(container);
         }
