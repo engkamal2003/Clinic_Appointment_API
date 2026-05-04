@@ -12,9 +12,9 @@ namespace Clinic_Appointment_API
         {
             AreaRegistration.RegisterAllAreas();
 
-            GlobalConfiguration.Configure(WebApiConfig.Register);
+            UnityConfig.RegisterComponents();
 
-            UnityConfig.RegisterComponents(); // ✔ هنا بس
+            GlobalConfiguration.Configure(WebApiConfig.Register);
         }
     }
 }

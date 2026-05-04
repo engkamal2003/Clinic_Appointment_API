@@ -11,7 +11,7 @@ namespace Clinic_Appointment_API.Services
     {
         private readonly IOrganizationService _service;
 
-        public AppointmentService(CrmConnectionService crmConnectionService)
+        public AppointmentService(ICrmConnectionService crmConnectionService)
         {
             _service = crmConnectionService.GetService();
         }
