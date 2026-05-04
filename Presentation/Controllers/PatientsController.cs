@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net;
 using System.Web.Http;
 using Clinic_Appointment_API.Interfaces;
 using Clinic_Appointment_API.Models;
@@ -6,7 +7,7 @@ using Clinic_Appointment_API.Models;
 namespace Clinic_Appointment_API.Controllers
 {
     [RoutePrefix("api/patients")]
-    public class PatientsController : ApiController
+    public class PatientsController : BaseApiController
     {
         private readonly IPatientService _patientService;
 
@@ -19,7 +20,9 @@ namespace Clinic_Appointment_API.Controllers
         [Route("")]
         public IHttpActionResult GetAll(string name = null)
         {
-            return Ok(_patientService.GetAll(name));
+            var data = _patientService.GetAll(name);
+
+            return Success(data, "Patients retrieved successfully");
         }
 
         [HttpGet]
@@ -29,9 +32,9 @@ namespace Clinic_Appointment_API.Controllers
             var data = _patientService.GetById(id);
 
             if (data == null)
-                return NotFound();
+                return Fail("Patient not found", HttpStatusCode.NotFound);
 
-            return Ok(data);
+            return Success(data, "Patient retrieved successfully");
         }
 
         [HttpPost]
@@ -43,11 +46,7 @@ namespace Clinic_Appointment_API.Controllers
 
             var id = _patientService.Create(patient);
 
-            return Ok(new
-            {
-                Message = "Patient created successfully",
-                Id = id
-            });
+            return Success(new { Id = id }, "Patient created successfully");
         }
 
         [HttpPut]
@@ -59,11 +58,7 @@ namespace Clinic_Appointment_API.Controllers
 
             _patientService.Update(id, patient);
 
-            return Ok(new
-            {
-                Message = "Patient updated successfully",
-                Id = id
-            });
+            return Success(new { Id = id }, "Patient updated successfully");
         }
 
         [HttpDelete]
@@ -72,11 +67,7 @@ namespace Clinic_Appointment_API.Controllers
         {
             _patientService.Delete(id);
 
-            return Ok(new
-            {
-                Message = "Patient deleted successfully",
-                Id = id
-            });
+            return Success(new { Id = id }, "Patient deleted successfully");
         }
     }
 }

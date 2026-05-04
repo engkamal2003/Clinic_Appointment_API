@@ -1,5 +1,5 @@
-﻿using System.Web.Http;
-using Clinic_Appointment_API.Filters;
+﻿using Clinic_Appointment_API.Filters;
+using System.Web.Http;
 
 namespace Clinic_Appointment_API
 {
@@ -7,10 +7,9 @@ namespace Clinic_Appointment_API
     {
         public static void Register(HttpConfiguration config)
         {
-            // Global Exception Handling
-            config.Filters.Add(new ApiExceptionFilter());
+            var exceptionFilter = (ApiExceptionFilter)config.DependencyResolver.GetService(typeof(ApiExceptionFilter));
+            config.Filters.Add(exceptionFilter);
 
-            // Web API routes
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(

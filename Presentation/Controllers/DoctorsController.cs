@@ -1,12 +1,13 @@
 ﻿using Clinic_Appointment_API.Interfaces;
 using Clinic_Appointment_API.Models;
 using System;
+using System.Net;
 using System.Web.Http;
 
 namespace Clinic_Appointment_API.Controllers
 {
     [RoutePrefix("api/doctors")]
-    public class DoctorsController : ApiController
+    public class DoctorsController : BaseApiController
     {
         private readonly IDoctorService _doctorService;
 
@@ -19,7 +20,9 @@ namespace Clinic_Appointment_API.Controllers
         [Route("")]
         public IHttpActionResult GetAll(string name = null)
         {
-            return Ok(_doctorService.GetAll(name));
+            var data = _doctorService.GetAll(name);
+
+            return Success(data, "Doctors retrieved successfully");
         }
 
         [HttpGet]
@@ -29,9 +32,9 @@ namespace Clinic_Appointment_API.Controllers
             var data = _doctorService.GetById(id);
 
             if (data == null)
-                return NotFound();
+                return Fail("Doctor not found", HttpStatusCode.NotFound);
 
-            return Ok(data);
+            return Success(data, "Doctor retrieved successfully");
         }
 
         [HttpPost]
@@ -43,11 +46,7 @@ namespace Clinic_Appointment_API.Controllers
 
             var id = _doctorService.Create(doctor);
 
-            return Ok(new
-            {
-                Message = "Doctor created successfully",
-                Id = id
-            });
+            return Success(new { Id = id }, "Doctor created successfully");
         }
 
         [HttpPut]
@@ -59,11 +58,7 @@ namespace Clinic_Appointment_API.Controllers
 
             _doctorService.Update(id, doctor);
 
-            return Ok(new
-            {
-                Message = "Doctor updated successfully",
-                Id = id
-            });
+            return Success(new { Id = id }, "Doctor updated successfully");
         }
 
         [HttpDelete]
@@ -72,11 +67,7 @@ namespace Clinic_Appointment_API.Controllers
         {
             _doctorService.Delete(id);
 
-            return Ok(new
-            {
-                Message = "Doctor deleted successfully",
-                Id = id
-            });
+            return Success(new { Id = id }, "Doctor deleted successfully");
         }
     }
 }
