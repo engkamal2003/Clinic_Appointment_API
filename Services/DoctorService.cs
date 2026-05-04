@@ -1,9 +1,9 @@
-﻿using Microsoft.Xrm.Sdk;
+﻿using Clinic_Appointment_API.Interfaces;
+using Clinic_Appointment_API.Models;
+using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
 using System;
 using System.Collections.Generic;
-using Clinic_Appointment_API.Interfaces;
-using Clinic_Appointment_API.Models;
 
 namespace Clinic_Appointment_API.Services
 {
@@ -11,7 +11,7 @@ namespace Clinic_Appointment_API.Services
     {
         private readonly IOrganizationService _service;
 
-        public DoctorService(CrmConnectionService crmConnectionService)
+        public DoctorService(ICrmConnectionService crmConnectionService)
         {
             _service = crmConnectionService.GetService();
         }

@@ -1,11 +1,12 @@
-﻿using Microsoft.Xrm.Sdk;
+﻿using Clinic_Appointment_API.Interfaces;
+using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Tooling.Connector;
 using System;
 using System.Configuration;
 
 namespace Clinic_Appointment_API.Services
 {
-    public class CrmConnectionService
+    public class CrmConnectionService : ICrmConnectionService
     {
         private readonly IOrganizationService _service;
 
