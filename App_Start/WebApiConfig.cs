@@ -7,9 +7,11 @@ namespace Clinic_Appointment_API
     {
         public static void Register(HttpConfiguration config)
         {
-            var exceptionFilter = (ApiExceptionFilter)config.DependencyResolver.GetService(typeof(ApiExceptionFilter));
-            config.Filters.Add(exceptionFilter);
+            // Global Filters
+            config.Filters.Add(new ApiExceptionFilter());
+            config.Filters.Add(new ApiLoggingFilter());
 
+            // Routes
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(

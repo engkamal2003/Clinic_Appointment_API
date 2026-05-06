@@ -1,9 +1,9 @@
-﻿
-using System;
+﻿using System;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http.Filters;
 using System.Collections.Generic;
+using Serilog;
 
 namespace Clinic_Appointment_API.Filters
 {
@@ -11,7 +11,7 @@ namespace Clinic_Appointment_API.Filters
     {
         public override void OnException(HttpActionExecutedContext context)
         {
-            System.Diagnostics.Debug.WriteLine(context.Exception);
+            Log.Error(context.Exception, "API Exception occurred");
 
             HttpStatusCode status;
             string message;
